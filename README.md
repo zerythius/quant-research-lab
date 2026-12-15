@@ -6,10 +6,19 @@ Laboratorium riset kuantitatif untuk menguji hipotesis pasar secara terukur. Han
 
 Apakah USDJPY cenderung naik menjelang fixing Tokyo dan turun sesudahnya pada hari Gotobi dibanding hari biasa?
 
-**Fase 1** · Protokol v1.0 siap diuji. Belum ada data pasar atau hasil replikasi.
+**Fase 2** · [Pipeline data USDJPY](data/README.md) tersedia. Cakupan pasar belum terverifikasi. Belum ada hasil replikasi.
+
+Uji satu hari terlebih dahulu dari root repo dengan Python 3.11 atau 3.12.
+
+```sh
+python -m pip install -r requirements.txt
+python fetch_usdjpy.py --start 2024-03-05 --end 2024-03-05
+```
+
+Untuk seluruh rentang Q001 jalankan `python fetch_usdjpy.py`. Cek status JSON sebelum melanjutkan. HTTP 429 menghentikan proses.
 
 1. Baca [protokol](research/Q001-gotobi/PROTOCOL.md) dan [sumber asli](papers/README.md).
-2. Periksa [parameter](research/Q001-gotobi/config.toml) dan jalankan tes dari root dengan Python 3.11+ tanpa paket tambahan.
+2. Periksa [parameter](research/Q001-gotobi/config.toml) dan jalankan tes dari root dengan Python 3.11+ setelah memasang dependensi.
 
 ```sh
 python -m unittest discover -s tests -v

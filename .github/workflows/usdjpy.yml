@@ -1,0 +1,49 @@
+name: USDJPY M1
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First JST date (YYYY-MM-DD)
+        required: true
+        default: '2024-03-05'
+        type: string
+      end:
+        description: Last completed JST date (YYYY-MM-DD)
+        required: true
+        default: '2024-03-05'
+        type: string
+      format:
+        type: choice
+        options: [bi5, json]
+        description: Dukascopy archive format
+        default: bi5
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Collect paired candles
+        env:
+          FIRST: ${{ inputs.start }}
+          LAST: ${{ inputs.end }}
+          FORMAT: ${{ inputs.format }}
+        run: python fetch_usdjpy.py --start "$FIRST" --end "$LAST" --format "$FORMAT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: usdjpy-m1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/raw/
+            data/processed/
+          retention-days: 7
+          if-no-files-found: warn
