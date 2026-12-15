@@ -1,0 +1,24 @@
+# Q001 · Template laporan
+
+Status awal — belum ada pengujian harga. Isi satu laporan per versi, sumber dan tanggal ekstraksi.
+
+## Reproduksi
+
+Cantumkan commit protokol dan kode, versi lingkungan, perintah, seed, batas data JST, hash manifest dan kalender, serta waktu pembukaan holdout.
+
+## Cakupan
+
+Laporkan jumlah tanggal nominal, pemajuan, konflik, menit hilang dan transaksi valid per kelompok, variasi, hari dan tahun. Jelaskan bias seleksi.
+
+## Hasil utama
+
+| Strategi | Periode | N Gotobi / kontrol | Mean G / C (pip) | Δ (CI 95%) | p Holm Δ | p Holm mean G | Kesimpulan |
+|---|---|---|---|---|---|---|---|
+| A23 | — | — | — | — | — | — | Belum diuji |
+| B15 | — | — | — | — | — | — | Belum diuji |
+
+Lampirkan seluruh 24 variasi, median, win rate, total pip, profit factor, drawdown kumulatif dalam pip dari puncak sebelumnya, losing streak dan ketergantungan pada transaksi ekstrem. Catat MAE/MFE hanya pada rentang intratrade lengkap.
+
+## Sensitivitas dan keputusan
+
+Bandingkan placebo, biaya aktual, biaya impas, periode dan hasil eksploratif. Catat keterbatasan, penyimpangan protokol dan keputusan untuk setiap hipotesis.

@@ -1,0 +1,31 @@
+id = "Q001"
+version = "1.0"
+symbol = "USDJPY"
+timezone = "Asia/Tokyo"
+bar = "M1"
+start = 2020-01-01
+holdout_start = 2025-01-01
+end_cap = 2026-12-31
+gotobi_days = [5, 10, 15, 20, 25, 30]
+calendar = "kobe_2021"
+fix = 09:55:00
+pip_size = 0.01
+spread_pips = 2
+extra_cost_pips = [0.0, 0.5, 1.0, 2.0, 3.0]
+
+[long]
+entry_hours = [22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+previous_day_hours = [22, 23]
+primary = 23
+benchmark = 3
+
+[short]
+exit_hours = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+primary = 15
+
+[inference]
+alpha = 0.05
+adjustment = "holm"
+resamples = 10000
+seed = 20261216
+block_months = 3

@@ -1,2 +1,32 @@
-# quant-research-lab
-Riset kuantitatif dan simulasi pasar. Q001 menguji anomali Gotobi USDJPY pada 2020–2026.
+# Quant Research Lab
+
+Laboratorium riset kuantitatif untuk menguji hipotesis pasar secara terukur. Hanya riset dan simulasi. Jangan simpan kredensial broker atau kirim order riil.
+
+## Q001 · USDJPY Gotobi Anomaly
+
+Apakah USDJPY cenderung naik menjelang fixing Tokyo dan turun sesudahnya pada hari Gotobi dibanding hari biasa?
+
+**Fase 1** · Protokol v1.0 siap diuji. Belum ada data pasar atau hasil replikasi.
+
+1. Baca [protokol](research/Q001-gotobi/PROTOCOL.md) dan [sumber asli](papers/README.md).
+2. Periksa [parameter](research/Q001-gotobi/config.toml) dan jalankan tes dari root dengan Python 3.11+ tanpa paket tambahan.
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+3. Fase 2 dimulai dengan [audit sumber dan skema data](data/README.md). Catat revisi di [log](research/Q001-gotobi/CHANGELOG.md) sebelum menghitung hasil.
+4. Gunakan [format laporan](reports/Q001/README.md) untuk mencatat semua hasil, termasuk yang negatif.
+
+## Struktur
+
+| Lokasi | Kegunaan |
+|---|---|
+| papers/ | Rujukan dan batas replikasi |
+| research/Q001-gotobi/ | Protokol, parameter, log dan notebooks untuk eksplorasi |
+| data/ | Data lokal, kalender dan petunjuk audit |
+| src/quant_lab/ | Modul Python yang disiapkan untuk strategi, backtesting, statistik dan simulasi eksekusi |
+| tests/ | Pemeriksaan konsistensi protokol |
+| reports/Q001/ | Hasil agregat dan catatan reproduksi |
+
+Untuk studi baru, gunakan ID berikutnya dengan protokol dan konfigurasi terpisah. Modul bersama tidak boleh memuat parameter spesifik studi.
