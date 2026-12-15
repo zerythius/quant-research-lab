@@ -94,4 +94,43 @@ class PipelineTests(unittest.TestCase):
         get.side_effect = feed.HTTPError("https://example.org", 429, "rate limit", {}, None)
         with self.assertRaises(feed.AccessError):
             feed.download("https://example.org", 1)
-        self.assertEqual(get.call_count, 1)
+        self.assertEqual(get.call_count, 4)
+        for call, floor in zip(sleep.call_args_list, (1, 30, 60, 120), strict=True):
+            self.assertGreaterEqual(call.args[0], floor)
+        request = get.call_args.args[0]
+        self.assertIn("QuantResearchLab", request.get_header("User-agent"))
+
+    @patch.object(feed, "urlopen")
+    @patch.object(feed.time, "sleep")
+    def test_retry_after(self, sleep, get):
+        from unittest.mock import MagicMock
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.read.return_value = b"ok"
+        get.side_effect = [feed.HTTPError("url", 429, "", {"Retry-After": "90"}, None), response]
+        self.assertEqual(feed.download("https://example.org", 5), b"ok")
+        self.assertGreaterEqual(sleep.call_args.args[0], 90)
+        with patch.object(feed.time, "time", return_value=0):
+            self.assertEqual(feed.retry_seconds("Thu, 01 Jan 1970 00:01:00 GMT"), 60)
+        self.assertEqual(feed.retry_seconds("invalid"), 0)
+
+    @patch.object(feed.time, "sleep")
+    def test_fail_closed(self, sleep):
+        for status in [401, 403, 429, 503]:
+            error = feed.HTTPError("url", status, "", {"Retry-After": "700"}, None)
+            with patch.object(feed, "urlopen", side_effect=error) as get:
+                with self.assertRaises(feed.AccessError):
+                    feed.download("https://example.org", 5)
+                self.assertEqual(get.call_count, 1)
+
+    @patch.object(feed, "download")
+    def test_full_sample(self, fetch):
+        from audit_sample import audit
+        fetch.side_effect = [pack(*(bar(t, p) for t in range(0, 86400, 60)))
+                             for p in (150000, 150012)*2]
+        self.assertEqual(pipe.run(self.args), 0)
+        result = audit(self.root / "processed/bi5")
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["fix_0955_jst"], (150.0, 150.012, 1.2))
+        self.assertEqual(result["unique_minutes"], 1440)

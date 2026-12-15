@@ -29,7 +29,7 @@ Jika workflow tersedia, buka **Actions → USDJPY M1 → Run workflow**. Mulai d
 
 - Default `--format bi5` mengambil dua arsip LZMA per hari UTC dari datafeed.dukascopy.com. Bulan mulai 00. Rekaman big-endian berisi detik, open, close, low, high dan volume. Skala USDJPY 1000 unit per yen.
 - `--format json` memakai API candle menit jetta.dukascopy.com, bulan mulai 1, waktu milidetik dan perubahan harga kumulatif. Simpan kedua format terpisah. Cocokkan sampel dengan ekspor JForex sebelum memakai hasil penelitian. Referensi implementasi [dukascopy-node](https://www.npmjs.com/package/dukascopy-node) versi 1.39.0 dan 1.52.0.
-- HTTP 401, 403, 429 atau respons 202 menghentikan unduhan. Ikuti Retry-After dan aturan penyedia. Jangan mencoba melewati pembatasan. Kesalahan jaringan sementara dan 5xx mendapat maksimal empat percobaan. Tiga kegagalan harian berturut-turut menghentikan proses. Atur jeda dengan `--delay 2` bila perlu. [Dokumentasi Dukascopy](https://wiki.dukascopy.com/en/development/data-export/) juga menjelaskan S3 Requester Pays. Program ini tidak menggunakan AWS atau kredensial.
+- HTTP 401, 403 atau respons 202 menghentikan unduhan. Ikuti Retry-After dan aturan penyedia. Jangan mencoba melewati pembatasan. Kesalahan jaringan sementara dan 5xx mendapat maksimal empat percobaan. Tiga kegagalan harian berturut-turut menghentikan proses. Jeda default 5 detik. HTTP 429 menunggu 30, 60 dan 120 detik ditambah jitter 0–3 detik. Retry-After (detik atau tanggal HTTP) menjadi batas bawah. Jika melebihi 600 detik proses berhenti, tunggu sesuai instruksi server sebelum melanjutkan. [Dokumentasi Dukascopy](https://wiki.dukascopy.com/en/development/data-export/) juga menjelaskan S3 Requester Pays. Program ini tidak menggunakan AWS atau kredensial.
 - Jalankan ulang perintah yang sama untuk resume. SHA-256 memeriksa kedua file mentah dan Parquet. Jika hash mentah berbeda, pindahkan file beserta .meta untuk diperiksa lalu unduh ulang. Untuk menghasilkan Parquet ulang dari cache gunakan `--offline --rebuild`. Arsip lokal tanpa metadata ditandai local dengan waktu unduh tidak diketahui. Catat asalnya secara terpisah.
 - Contoh jalur impor untuk 5 Maret 2024 UTC ialah `data/raw/bi5/USDJPY/2024/02/05/BID_candles_min_1.bi5` dan ASK dengan pola sama. Siapkan juga 4 Maret UTC untuk awal hari JST. Gunakan `--root` untuk lokasi data lain.
 
@@ -56,3 +56,11 @@ print(db.execute("""
       AND timestamp_utc <  TIMESTAMPTZ '2024-03-06 00:00:00+09'
 """).fetchone())
 ```
+
+### Validasi 5 Maret 2024 JST
+
+Jalankan `python fetch_usdjpy.py --start 2024-03-05 --end 2024-03-05` lalu `python audit_sample.py`. Gunakan format yang sama di kedua perintah. Actions menjalankan audit otomatis untuk rentang satu hari ini dan menulis ringkasan ke Summary serta `audit-2024-03-05.json` ke artefak. Hanya satu job unduhan berjalan per repo. Push ke main yang mengubah audit_sample.py dan mencantumkan penanda `[audit-usdjpy]` dalam pesan commit juga menjalankan sampel BI5.
+
+- Dua arsip UTC per sisi diperlukan. Jendela sampel dimulai 4 Maret pukul 15.00 UTC dan berakhir 5 Maret pukul 14.59 UTC. Fixing 00.55 UTC ditampilkan sebagai [bid, ask, spread dalam pip].
+- `passed` memerlukan 1.440 menit unik tepat pada grid, OHLC valid pada kisaran kasar 140–160 JPY khusus tanggal ini, spread nonnegatif sesuai selisih open dibagi 0,01 dan minimal satu spread positif. Bandingkan juga nilai fixing dengan ekspor vendor. Uji skala hanya mendeteksi kesalahan besar.
+- `review` menandai gap atau anomali yang perlu diperiksa. Periksa missing_jst dan manifest. Jangan isi gap. `unavailable` berarti pengumpulan gagal. Status ini tidak membuktikan data historis kosong.

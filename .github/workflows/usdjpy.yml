@@ -1,5 +1,8 @@
 name: USDJPY M1
 on:
+  push:
+    branches: [main]
+    paths: ['audit_sample.py']
   workflow_dispatch:
     inputs:
       start:
@@ -17,10 +20,18 @@ on:
         options: [bi5, json]
         description: Dukascopy archive format
         default: bi5
+concurrency:
+  group: dukascopy-usdjpy
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   collect:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[audit-usdjpy]')
+    env:
+      FIRST: ${{ inputs.start || '2024-03-05' }}
+      LAST: ${{ inputs.end || '2024-03-05' }}
+      FORMAT: ${{ inputs.format || 'bi5' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -33,11 +44,11 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - name: Collect paired candles
-        env:
-          FIRST: ${{ inputs.start }}
-          LAST: ${{ inputs.end }}
-          FORMAT: ${{ inputs.format }}
-        run: python fetch_usdjpy.py --start "$FIRST" --end "$LAST" --format "$FORMAT"
+        id: collect
+        run: python fetch_usdjpy.py --start "$FIRST" --end "$LAST" --format "$FORMAT" --delay 5
+      - name: Audit 2024-03-05 JST
+        if: always() && steps.collect.outcome != 'skipped' && env.FIRST == '2024-03-05' && env.LAST == '2024-03-05'
+        run: python audit_sample.py --format "$FORMAT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

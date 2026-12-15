@@ -140,7 +140,7 @@ def cli():
     parser.add_argument("--format", choices=["bi5", "json"], default="bi5")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--rebuild", action="store_true")
-    parser.add_argument("--delay", type=float, default=1.0)
+    parser.add_argument("--delay", type=float, default=5.0)
     parser.add_argument("--root", type=Path, default=Path("data"))
     args = parser.parse_args()
     if not FIRST <= args.start <= args.end <= cutoff(datetime.now(UTC)):

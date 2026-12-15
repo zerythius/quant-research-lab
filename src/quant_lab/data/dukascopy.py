@@ -3,13 +3,17 @@ import hashlib
 import json
 import lzma
 import math
+import random
+import sys
+from email.utils import parsedate_to_datetime
+from http.client import IncompleteRead, RemoteDisconnected
 import struct
 import time
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 RECORD = struct.Struct(">5If")
 
@@ -92,25 +96,57 @@ class AccessError(RuntimeError):
     pass
 
 
+def retry_seconds(value):
+    """Retry-After is either a count of seconds or an HTTP date."""
+    if not value:
+        return 0
+    value = value.strip()
+    if value.isascii() and value.isdigit():
+        return int(value) if len(value) < 12 else 10**12
+    try:
+        deadline = parsedate_to_datetime(value)
+        if deadline.tzinfo is None:
+            deadline = deadline.replace(tzinfo=UTC)
+        return max(0, math.ceil(deadline.timestamp() - time.time()))
+    except (ValueError, TypeError, OverflowError, OSError):
+        return 0
+
+
 def download(url, delay):
+    request = Request(url, headers={
+        "User-Agent": "QuantResearchLab/1.1 (+https://github.com/zerythius/quant-research-lab)",
+        "Accept": "application/octet-stream, */*;q=0.1" if url.endswith(".bi5") else "application/json",
+        "Accept-Encoding": "identity",
+    })
+    time.sleep(delay)
     for attempt in range(4):
-        time.sleep(delay if not attempt else max(delay, 2**attempt))
+        minimum = 0
+        base = 3
         try:
-            with urlopen(url, timeout=45) as response:
+            with urlopen(request, timeout=45) as response:
                 if response.status != 200:
                     raise AccessError(f"HTTP {response.status} {url}")
                 data = response.read()
-                if data:
-                    return data
-                raise ValueError("empty response")
+                if not data:
+                    raise ValueError("empty response")
+                return data
         except HTTPError as exc:
-            if exc.code in (401, 403, 429):
-                raise AccessError(f"HTTP {exc.code}, stop. Retry-After: {exc.headers.get('Retry-After')}") from exc
-            if exc.code < 500 or attempt == 3:
+            exc.close()
+            reason = f"HTTP {exc.code}"
+            if exc.code in (401, 403):
+                raise AccessError(f"{reason}: access denied, stopping") from exc
+            if exc.code not in (408, 429) and not 500 <= exc.code < 600:
                 raise
-        except (URLError, TimeoutError):
-            if attempt == 3:
-                raise
+            minimum = retry_seconds((exc.headers or {}).get("Retry-After"))
+            if exc.code == 429:
+                base = 30
+        except (URLError, TimeoutError, IncompleteRead, RemoteDisconnected, ConnectionResetError) as exc:
+            reason = type(exc).__name__
+        if attempt == 3 or minimum > 600:
+            raise AccessError(f"{reason}: stopped at attempt {attempt+1}, Retry-After={minimum}s, {url}")
+        wait = max(delay, minimum, base * 2**attempt) + random.uniform(0, 3)
+        print(f"{reason}: retry {attempt+2}/4 in {wait:.1f}s, {url}", file=sys.stderr, flush=True)
+        time.sleep(wait)
 
 
 def acquire(root, day, side, args):
