@@ -14,6 +14,9 @@ from decimal import Decimal
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from http.client import HTTPSConnection
+from urllib.parse import urlsplit
+from contextlib import contextmanager
 
 RECORD = struct.Struct(">5If")
 
@@ -112,7 +115,40 @@ def retry_seconds(value):
         return 0
 
 
-def download(url, delay):
+class DailyConnection:
+    """Reuse TLS for a serial batch of daily archives on one host."""
+
+    def __init__(self):
+        self.connection = None
+
+    def close(self):
+        if self.connection is not None:
+            self.connection.close()
+            self.connection = None
+
+    @contextmanager
+    def open(self, request, timeout):
+        parts = urlsplit(request.full_url)
+        if parts.scheme != "https" or parts.hostname not in (
+            "datafeed.dukascopy.com", "jetta.dukascopy.com"
+        ):
+            raise AccessError("Unexpected source")
+        if self.connection is None or self.connection.host != parts.hostname:
+            self.close()
+            self.connection = HTTPSConnection(parts.hostname, timeout=timeout)
+        try:
+            self.connection.request("GET", parts.path, headers=dict(request.header_items()))
+            with self.connection.getresponse() as response:
+                if response.status >= 400:
+                    raise HTTPError(request.full_url, response.status, response.reason,
+                                    response.headers, None)
+                yield response
+        except Exception:
+            self.close()
+            raise
+
+
+def download(url, delay, client=None):
     request = Request(url, headers={
         "User-Agent": "QuantResearchLab/1.1 (+https://github.com/zerythius/quant-research-lab)",
         "Accept": "application/octet-stream, */*;q=0.1" if url.endswith(".bi5") else "application/json",
@@ -123,7 +159,7 @@ def download(url, delay):
         minimum = 0
         base = 3
         try:
-            with urlopen(request, timeout=45) as response:
+            with (client.open if client else urlopen)(request, timeout=45) as response:
                 if response.status != 200:
                     raise AccessError(f"HTTP {response.status} {url}")
                 data = response.read()
@@ -140,10 +176,11 @@ def download(url, delay):
             minimum = retry_seconds((exc.headers or {}).get("Retry-After"))
             if exc.code == 429:
                 base = 30
-        except (URLError, TimeoutError, IncompleteRead, RemoteDisconnected, ConnectionResetError) as exc:
+        except (OSError, IncompleteRead, RemoteDisconnected) as exc:
             reason = type(exc).__name__
         if attempt == 3 or minimum > 600:
-            raise AccessError(f"{reason}: stopped at attempt {attempt+1}, Retry-After={minimum}s, {url}")
+            error = AccessError if minimum or reason == "HTTP 429" else OSError
+            raise error(f"{reason}: stopped at attempt {attempt+1}, Retry-After={minimum}s, {url}")
         wait = max(delay, minimum, base * 2**attempt) + random.uniform(0, 3)
         print(f"{reason}: retry {attempt+2}/4 in {wait:.1f}s, {url}", file=sys.stderr, flush=True)
         time.sleep(wait)
@@ -164,7 +201,7 @@ def acquire(root, day, side, args):
     else:
         if args.offline:
             raise FileNotFoundError(path)
-        body = download(url, args.delay)
+        body = download(url, args.delay, getattr(args, "client", None))
         info = {"origin": "http", "downloaded_utc": datetime.now(UTC).isoformat()}
     bars, rejected = decode(body, day, args.format)
     info.update(url=url, sha256=sha(body), rows=len(bars), raw=str(path.relative_to(root)))

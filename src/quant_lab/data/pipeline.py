@@ -9,7 +9,7 @@ from pathlib import Path
 
 import duckdb
 
-from .dukascopy import AccessError, acquire, sha, write_json
+from .dukascopy import AccessError, DailyConnection, acquire, sha, write_json
 
 JST = timezone(timedelta(hours=9))
 FIRST = date(2019, 12, 31)
@@ -142,12 +142,20 @@ def cli():
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--delay", type=float, default=5.0)
     parser.add_argument("--root", type=Path, default=Path("data"))
+    parser.add_argument("--reuse-connection", action="store_true",
+                        help="Reuse one TLS connection for serial HTTPS downloads on a direct network")
     args = parser.parse_args()
     if not FIRST <= args.start <= args.end <= cutoff(datetime.now(UTC)):
         parser.error("Use completed dates from 2019-12-31 through 2026 at latest")
     if not 0.5 <= args.delay <= 3600:
         parser.error("--delay must be 0.5 to 3600 seconds")
-    return run(args)
+    if not args.reuse_connection:
+        return run(args)
+    args.client = DailyConnection()
+    try:
+        return run(args)
+    finally:
+        args.client.close()
 
 
 if __name__ == "__main__":

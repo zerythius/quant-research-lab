@@ -1,5 +1,8 @@
 name: USDJPY M1
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/usdjpy.yml']
   workflow_dispatch:
     inputs:
       start:
@@ -22,11 +25,13 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: read
+  actions: read
 jobs:
   collect:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[resume-march]')
     env:
-      FIRST: ${{ inputs.start || '2024-03-05' }}
-      LAST: ${{ inputs.end || '2024-03-05' }}
+      FIRST: ${{ inputs.start || '2024-03-01' }}
+      LAST: ${{ inputs.end || '2024-03-31' }}
       FORMAT: ${{ inputs.format || 'bi5' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
@@ -39,9 +44,16 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          run-id: 49618002296
+          name: usdjpy-m1-49618002296-2
+          github-token: ${{ github.token }}
+          path: data
       - name: Collect paired candles
         id: collect
-        run: python fetch_usdjpy.py --start "$FIRST" --end "$LAST" --format "$FORMAT" --delay 5
+        run: python fetch_usdjpy.py --start "$FIRST" --end "$LAST" --format "$FORMAT" --delay 5 --reuse-connection
       - name: Audit 2024-03-05 JST
         if: always() && steps.collect.outcome != 'skipped' && env.FIRST == '2024-03-05' && env.LAST == '2024-03-05'
         run: python audit_sample.py --format "$FORMAT"
