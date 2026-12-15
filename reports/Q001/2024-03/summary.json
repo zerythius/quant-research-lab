@@ -1,0 +1,62 @@
+{
+  "bytes": {
+    "bi5": 555302,
+    "manifest": 432993,
+    "meta": 17594,
+    "parquet": 496695,
+    "run": 2074
+  },
+  "counts": {
+    "closed": 13980,
+    "closed_paired_raw": 6780,
+    "closed_zero_ASK": 6780,
+    "closed_zero_BID": 6780,
+    "closed_zero_any": 6780,
+    "closed_zero_both": 6780,
+    "gap_zero_volume": 100,
+    "open": 30660,
+    "open_paired_raw": 30660,
+    "open_valid": 30560,
+    "open_zero_ASK": 100,
+    "open_zero_BID": 100,
+    "open_zero_any": 100,
+    "open_zero_both": 100
+  },
+  "daily_partitions": 27,
+  "elapsed_s": 375.398662,
+  "errors": {},
+  "full_partitions": 2194,
+  "projected_MiB": 116.60327388622143,
+  "projected_hours": 8.473504778065843,
+  "spread_n_mean_median_p95_p99_max": [
+    30560,
+    0.6958,
+    0.5,
+    1.6,
+    4.4,
+    25.5
+  ],
+  "status": "processed",
+  "top": [
+    [
+      "2024-03-11T06:04:00+09:00",
+      25.5
+    ],
+    [
+      "2024-03-11T06:05:00+09:00",
+      22.2
+    ],
+    [
+      "2024-03-25T06:07:00+09:00",
+      21.8
+    ],
+    [
+      "2024-03-25T06:09:00+09:00",
+      20.9
+    ],
+    [
+      "2024-03-25T06:13:00+09:00",
+      17.1
+    ]
+  ]
+}
