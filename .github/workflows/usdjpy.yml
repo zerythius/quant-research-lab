@@ -1,8 +1,5 @@
 name: USDJPY M1
 on:
-  push:
-    branches: [main]
-    paths: ['audit_sample.py']
   workflow_dispatch:
     inputs:
       start:
@@ -27,7 +24,6 @@ permissions:
   contents: read
 jobs:
   collect:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[audit-usdjpy]')
     env:
       FIRST: ${{ inputs.start || '2024-03-05' }}
       LAST: ${{ inputs.end || '2024-03-05' }}

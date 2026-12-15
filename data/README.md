@@ -59,8 +59,10 @@ print(db.execute("""
 
 ### Validasi 5 Maret 2024 JST
 
-Jalankan `python fetch_usdjpy.py --start 2024-03-05 --end 2024-03-05` lalu `python audit_sample.py`. Gunakan format yang sama di kedua perintah. Actions menjalankan audit otomatis untuk rentang satu hari ini dan menulis ringkasan ke Summary serta `audit-2024-03-05.json` ke artefak. Hanya satu job unduhan berjalan per repo. Push ke main yang mengubah audit_sample.py dan mencantumkan penanda `[audit-usdjpy]` dalam pesan commit juga menjalankan sampel BI5.
+Jalankan `python fetch_usdjpy.py --start 2024-03-05 --end 2024-03-05` lalu `python audit_sample.py`. Gunakan format yang sama di kedua perintah. Actions menjalankan audit otomatis untuk rentang satu hari ini dan menulis ringkasan ke Summary serta `audit-2024-03-05.json` ke artefak. Hanya satu job unduhan berjalan per repo.
 
 - Dua arsip UTC per sisi diperlukan. Jendela sampel dimulai 4 Maret pukul 15.00 UTC dan berakhir 5 Maret pukul 14.59 UTC. Fixing 00.55 UTC ditampilkan sebagai [bid, ask, spread dalam pip].
 - `passed` memerlukan 1.440 menit unik tepat pada grid, OHLC valid pada kisaran kasar 140–160 JPY khusus tanggal ini, spread nonnegatif sesuai selisih open dibagi 0,01 dan minimal satu spread positif. Bandingkan juga nilai fixing dengan ekspor vendor. Uji skala hanya mendeteksi kesalahan besar.
 - `review` menandai gap atau anomali yang perlu diperiksa. Periksa missing_jst dan manifest. Jangan isi gap. `unavailable` berarti pengumpulan gagal. Status ini tidak membuktikan data historis kosong.
+
+Lihat [hasil sampel aktual](../reports/Q001/2024-03-05.md). Status review membuat langkah audit merah walau unduhan berhasil.

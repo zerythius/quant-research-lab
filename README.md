@@ -6,7 +6,7 @@ Laboratorium riset kuantitatif untuk menguji hipotesis pasar secara terukur. Han
 
 Apakah USDJPY cenderung naik menjelang fixing Tokyo dan turun sesudahnya pada hari Gotobi dibanding hari biasa?
 
-**Fase 2** · [Pipeline data USDJPY](data/README.md) tersedia. Cakupan pasar belum terverifikasi. Belum ada hasil replikasi.
+**Fase 2** · [Pipeline data USDJPY](data/README.md) tersedia. [Audit 5 Maret 2024](reports/Q001/2024-03-05.md) menemukan 1.438 menit valid. Cakupan 2020–2026 masih perlu diperiksa. Belum ada hasil replikasi.
 
 Uji satu hari terlebih dahulu dari root repo dengan Python 3.11 atau 3.12.
 

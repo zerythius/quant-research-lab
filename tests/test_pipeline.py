@@ -134,3 +134,16 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result["status"], "passed")
         self.assertEqual(result["fix_0955_jst"], (150.0, 150.012, 1.2))
         self.assertEqual(result["unique_minutes"], 1440)
+
+    @patch.object(feed, "download")
+    def test_zero_volume_is_review(self, fetch):
+        from audit_sample import audit
+        fetch.side_effect = [
+            pack(*(bar(t, p, vol=int(t != gap)) for t in range(0, 86400, 60)))
+            for gap in (79440, 12180) for p in (150000, 150012)
+        ]
+        self.assertEqual(pipe.run(self.args), 0)
+        result = audit(self.root / "processed/bi5")
+        self.assertEqual(result["status"], "review")
+        self.assertEqual(result["missing_jst"], ["07:04", "12:23"])
+        self.assertEqual(result["unique_minutes"], 1438)
