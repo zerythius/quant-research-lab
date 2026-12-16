@@ -10,3 +10,9 @@ __pycache__/
 data/*/*
 !data/*/.gitkeep
 .DS_Store
+
+batch/
+qc/
+incoming/
+history-report/
+quality/

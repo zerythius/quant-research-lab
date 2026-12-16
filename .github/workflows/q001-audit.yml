@@ -1,0 +1,48 @@
+name: Q001 quality summary
+on:
+  workflow_run:
+    workflows: ['Q001 annual acquisition']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source:
+        type: string
+        required: true
+        default: '49708752711'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.id == 49708752711
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source || github.event.workflow_run.id }}
+          pattern: qc-*
+          path: incoming
+      - run: python collect_quality.py incoming history-report --cutoff 2026-12-31
+      - if: always()
+        run: |
+          if test -f history-report/summary.json; then
+            echo '### USDJPY Q001 · Availability only' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+            cat history-report/summary.json >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Q001-coverage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: history-report/
+          if-no-files-found: error
+          retention-days: 90
