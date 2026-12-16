@@ -1,6 +1,6 @@
 # Q001 · Template laporan
 
-Status awal — belum ada pengujian harga. Isi satu laporan per versi, sumber dan tanggal ekstraksi.
+[Hasil baseline 2020–2024](phase-3b/README.md) sudah tersedia. Holdout tetap tertutup. Isi satu laporan per versi, sumber dan tanggal ekstraksi.
 
 ## Reproduksi
 

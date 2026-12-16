@@ -1,0 +1,36 @@
+{
+  "baseline_fixed_pips": 2,
+  "code_sha256": {
+    "audit_history.py": "9392f25e38a4adf24009b3057094bea6e47c946efc70d7b19d39fd4b65dd3240",
+    "backtest_q001.py": "e566e3e7ddaccbab9d7fc45bbd326b47f0ddb8fd030110f8dc5456e5262bc4e8",
+    "src/quant_lab/backtesting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/quant_lab/backtesting/metrics.py": "38de206977e96b3304d00141109cbfedb5c946ee2120fc160c481452b89e381b",
+    "src/quant_lab/backtesting/replay.py": "c4aadba68a53a9895a090fae6b066af0402f15d3dbd6f09ac2b42e0b27f18d41",
+    "src/quant_lab/backtesting/snapshot.py": "2d98fcbeb9fcac72e86143dc48c821367ec7464b5d1144f4d0e88f1f06f7e478",
+    "src/quant_lab/execution/quotes.py": "56ac9708238df484bfc5e4ccfa720fe0498fb06d0419dbbb0260e48313a1666c",
+    "src/quant_lab/strategies/gotobi.py": "1e17a30463f860044c64a64a7d98a6194752b11a97f9d5e4a4061182825b54a6"
+  },
+  "commission_roundtrip_pips": "0",
+  "dataset": "v1.0.0",
+  "duckdb": "1.4.4",
+  "end_jst": "2024-12-31",
+  "excluded": {
+    "control": 1631,
+    "gotobi": 444
+  },
+  "financing": null,
+  "hashes": {
+    "Q001_USDJPY_M1_2020-2024_JST_v1.0.0.parquet": "e53c28bc2d1dee6ec654fad531021191714a252e646c5e78cdb125832e63d63a",
+    "config.toml": "b53d7248a677d100b21c20b2ac0cf1dbc86a8fcacb4b30ee50bb0121cc50e797",
+    "japan-2020-2024.txt": "5b32af3f507176d23aa4021c527ec1952dde455bcd538e6b93040c5ad5d15b34",
+    "windows.csv": "a134bbad07e5e2ebbe895fa5cc4505a4e6d1fe719c87cc5c319e5bd24f23b06c"
+  },
+  "holdout_accessed": false,
+  "python": "3.12.16",
+  "slippage": null,
+  "start_jst": "2020-01-01",
+  "valid": {
+    "control": 19729,
+    "gotobi": 7764
+  }
+}

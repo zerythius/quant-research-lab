@@ -13,3 +13,7 @@ Setelah commit 8f7fce401bdaed32545cba1e8d786d7b085facd2, pemulihan empat arsip U
 ## 2026-12-16 · Phase 3B sebelum baseline
 
 Acuan 7ad6e51e4beaaddf93e76ac79131b9810ae47825. Kode menjalankan 24 variasi pada 2020–2024 dengan kontrol dan kalender v1.0 tanpa perubahan parameter. Baseline memakai selisih Bid dikurangi 2 pip. Simulasi Bid/Ask memakai komisi pulang-pergi 0 pip sebagai asumsi karena tarif broker belum diketahui. Skenario tambahan 0, 0,5, 1, 2 dan 3 pip berlaku pada simulasi Bid/Ask. Pendanaan dan slippage belum tersedia. Tidak ada hasil strategi yang diperiksa sebelum pencatatan ini. Hasil tahap ini deskriptif, holdout 2025–2026 tertutup.
+
+## 2026-12-16 · Hasil baseline 2020–2024
+
+Kode bbd5959a98d9999b9610c5c634458cbeacd03b63 dijalankan setelah 43 tes lulus. [Hasil deskriptif](../../reports/Q001/phase-3b/README.md) untuk seluruh 24 variasi 2020–2024 kini telah dihitung. Tidak ada perubahan parameter. Pengembangan berikutnya berdasarkan hasil ini bersifat eksploratif. Holdout 2025–2026 belum dibuka.

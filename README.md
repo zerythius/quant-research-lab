@@ -49,3 +49,7 @@ Gunakan research-YYYY untuk penelitian. Seluruh vault adalah arsip mentah terbat
 ## Q001 · Phase 3A
 
 Gunakan [snapshot in-sample v1.0.0](reports/Q001/v1.0.0/README.md) untuk penelitian 2020–2024. Snapshot memuat empat perbaikan UTC setelah akuisisi tahunan. Verifikasi SHA-256 sebelum digunakan.
+
+## Q001 · Phase 3B
+
+[Mesin backtest dan laporan baseline](reports/Q001/phase-3b/README.md) memakai snapshot v1.0.0. Jalankan `python backtest_q001.py incoming/v1 incoming/phase3b` dari root repo. Tes otomatis dijalankan sebelum pembacaan data.
