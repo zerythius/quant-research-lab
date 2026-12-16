@@ -9,3 +9,7 @@ Untuk setiap perubahan, tambahkan tanggal, versi, commit sebelumnya, alasan, par
 ## 2026-12-16 · Dataset v1.0.0
 
 Setelah commit 8f7fce401bdaed32545cba1e8d786d7b085facd2, pemulihan empat arsip UTC yang mengalami HTTP 503 menuntaskan 5.580 menit sesi berstatus unknown. [Snapshot 2020–2024](../../reports/Q001/v1.0.0/README.md) mempertahankan protokol v1.0, parameter kalender dan filter kualitas semula. Pemeriksaan terbatas pada kualitas serta ketersediaan timestamp. Tidak ada hasil strategi yang diperiksa dan holdout tetap tertutup.
+
+## 2026-12-16 · Phase 3B sebelum baseline
+
+Acuan 7ad6e51e4beaaddf93e76ac79131b9810ae47825. Kode menjalankan 24 variasi pada 2020–2024 dengan kontrol dan kalender v1.0 tanpa perubahan parameter. Baseline memakai selisih Bid dikurangi 2 pip. Simulasi Bid/Ask memakai komisi pulang-pergi 0 pip sebagai asumsi karena tarif broker belum diketahui. Skenario tambahan 0, 0,5, 1, 2 dan 3 pip berlaku pada simulasi Bid/Ask. Pendanaan dan slippage belum tersedia. Tidak ada hasil strategi yang diperiksa sebelum pencatatan ini. Hasil tahap ini deskriptif, holdout 2025–2026 tertutup.
