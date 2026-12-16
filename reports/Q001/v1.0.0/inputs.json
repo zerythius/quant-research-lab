@@ -1,0 +1,79 @@
+[
+  {
+    "name": "q001-recovery-1",
+    "id": 17009996393,
+    "digest": "sha256:0921a6394c9bfcf1b06edad7d0c819ecb73cb929cc60124b155a1d147d7c2466",
+    "run": 49816473687,
+    "commit": "8f7fce401bdaed32545cba1e8d786d7b085facd2"
+  },
+  {
+    "name": "qc-research-2020-1",
+    "id": 16961703373,
+    "digest": "sha256:30a42e18519a02ef2b77e0c030d1ed59ef88041ae65bf9c26c6e3564928bf291",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "qc-research-2021-2",
+    "id": 16998916631,
+    "digest": "sha256:643d123868043c6ac161254fdecee0afbab70f428b4325c83f95a8c542d89734",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "qc-research-2022-2",
+    "id": 16998909024,
+    "digest": "sha256:b5f825e625c354fb8c1c599dce7aeebe8306530718168b888bbd7df16c0ff5ac",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "qc-research-2023-2",
+    "id": 17003448100,
+    "digest": "sha256:88ab62be734a9343a298aa07e5e2afb23c5b994ff68d7286fef8580356148eb1",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "qc-research-2024-2",
+    "id": 17003919583,
+    "digest": "sha256:e6d12f8ad94e7b2a825195e3a126f427e468c0358f9cdb1736ef2561385c981b",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "research-2020-1",
+    "id": 16962149428,
+    "digest": "sha256:d7a28d98f67fdd96de0ea6af1eb17546abd65c1b98456479a86d622d3983e8e1",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "research-2021-2",
+    "id": 16999045896,
+    "digest": "sha256:37a3e54d72ed3024624010a2675da812ec357f8e3dad21972a661c5cb005ebc2",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "research-2022-2",
+    "id": 16998839202,
+    "digest": "sha256:2c8f7f76cbddaee1090d67ec79909f6cf110cbc77267ed0cfae186ca51a1b947",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "research-2023-2",
+    "id": 17004303914,
+    "digest": "sha256:fcf9a4ae3ea219e8bce7a3b47e0e9485746fece5cea221c3b07d328b6db25b4f",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  },
+  {
+    "name": "research-2024-2",
+    "id": 17003193583,
+    "digest": "sha256:7717df456f69178acfd70ffeb7908983e8c093e0e072a565682d73030e70a0a9",
+    "run": 49708752711,
+    "commit": "9e5ef04719d90ce6c591aaf6ae80f42f6f0d8acd"
+  }
+]

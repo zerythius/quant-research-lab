@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "start_jst": "2020-01-01",
+  "end_jst": "2024-12-31",
+  "dataset": "Q001_USDJPY_M1_2020-2024_JST_v1.0.0.parquet",
+  "sha256": "e53c28bc2d1dee6ec654fad531021191714a252e646c5e78cdb125832e63d63a",
+  "before": {
+    "scheduled": 1879200,
+    "valid": 1856434,
+    "zero_volume": 17186,
+    "unknown": 5580,
+    "raw_missing": 0,
+    "rejected": 0,
+    "outside_valid": 0
+  },
+  "after": {
+    "scheduled": 1879200,
+    "outside_valid": 0,
+    "valid": 1861975,
+    "zero_volume": 17225,
+    "raw_missing": 0,
+    "rejected": 0,
+    "unknown": 0
+  },
+  "gotobi": {
+    "included": 342,
+    "nominal": 355,
+    "fix_valid": 342,
+    "A23": 295,
+    "A03": 295,
+    "B15": 342,
+    "windows": 8208,
+    "valid_windows": 7764
+  },
+  "duckdb": "1.4.4"
+}

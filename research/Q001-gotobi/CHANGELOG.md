@@ -5,3 +5,7 @@
 Aturan awal ditetapkan sebelum pengumpulan data Q001. Commit pertama yang berisi protokol dan konfigurasi v1.0 menjadi acuan. Belum ada akses hasil holdout dalam proyek.
 
 Untuk setiap perubahan, tambahkan tanggal, versi, commit sebelumnya, alasan, parameter lama dan baru, periode hasil yang sudah dilihat serta dampak terhadap status konfirmatori. Catat juga pembukaan holdout pertama.
+
+## 2026-12-16 · Dataset v1.0.0
+
+Setelah commit 8f7fce401bdaed32545cba1e8d786d7b085facd2, pemulihan empat arsip UTC yang mengalami HTTP 503 menuntaskan 5.580 menit sesi berstatus unknown. [Snapshot 2020–2024](../../reports/Q001/v1.0.0/README.md) mempertahankan protokol v1.0, parameter kalender dan filter kualitas semula. Pemeriksaan terbatas pada kualitas serta ketersediaan timestamp. Tidak ada hasil strategi yang diperiksa dan holdout tetap tertutup.
