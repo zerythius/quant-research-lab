@@ -1,0 +1,32 @@
+name: Q001 targeted UTC recovery
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/q001-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dukascopy-usdjpy
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[q001-recover]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python recover_q001.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q001-recovery-${{ github.run_attempt }}
+          path: batch/
+          if-no-files-found: error
+          retention-days: 90
