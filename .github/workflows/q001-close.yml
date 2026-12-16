@@ -1,0 +1,68 @@
+name: Q001 close 2026
+on:
+  schedule:
+    - cron: '23 2 2 1 *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dukascopy-usdjpy
+  cancel-in-progress: false
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Only close the year after 31 December 2026
+        id: year
+        run: |
+          if [[ "$(date -u +%Y)" == 2027 ]]; then echo "ready=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.year.outputs.ready == 'yes'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: steps.year.outputs.ready == 'yes'
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: steps.year.outputs.ready == 'yes'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49708752711
+          pattern: qc-*
+          path: incoming
+      - uses: actions/download-artifact@v4
+        if: steps.year.outputs.ready == 'yes'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49708752711
+          name: vault-2026-1
+          path: batch
+      - name: Resume 2026 holdout only
+        id: refill
+        if: steps.year.outputs.ready == 'yes'
+        run: |
+          python -m pip install -r requirements.txt
+          python fetch_usdjpy.py --root batch --start 2026-01-01 --end 2026-12-31 --delay 5 --reuse-connection
+      - name: Audit timestamps only
+        if: always() && steps.refill.outcome != 'skipped'
+        run: |
+          python annual_quality.py 2026-01-01 2026-12-31
+          cp -r qc incoming/qc-holdout-2026-999
+          python collect_quality.py incoming year-end --cutoff 2026-12-31
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.refill.outcome != 'skipped'
+        with:
+          name: Q001-coverage-final-${{ github.run_attempt }}
+          path: year-end/
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.refill.outcome != 'skipped'
+        with:
+          name: vault-2026-final-${{ github.run_attempt }}
+          path: batch/
+          retention-days: 90
+          if-no-files-found: error

@@ -39,3 +39,9 @@ python -m unittest discover -s tests -v
 | reports/Q001/ | Hasil agregat dan catatan reproduksi |
 
 Untuk studi baru, gunakan ID berikutnya dengan protokol dan konfigurasi terpisah. Modul bersama tidak boleh memuat parameter spesifik studi.
+
+## Q001 · Akuisisi tahunan
+
+[Run 49708752711](https://github.com/zerythius/quant-research-lab/actions/runs/49708752711) memproses satu tahun per job, dengan jeda lima detik dan filter pilot. Tahun 2026 dibatasi hari UTC terakhir yang sudah selesai ketika job dimulai. [Workflow audit](.github/workflows/q001-audit.yml) mengolah mask kualitas tanpa harga. [Jadwal Gotobi](research/Q001-gotobi/calendar/README.md) hanya mencakup 2020–2024.
+
+Gunakan research-YYYY untuk penelitian. Seluruh vault adalah arsip mentah terbatas, termasuk partisi yang melintasi batas tahun JST. Jangan gabung dengan data penelitian. Retensi artefak yang diminta 90 hari. [Penutupan 2026](.github/workflows/q001-close.yml) dijadwalkan 2 Januari 2027 UTC untuk melengkapi arsip yang belum tersedia, menyimpan holdout terpisah dan menghitung ulang cakupan. GitHub cron tidak memiliki kolom tahun. Pemeriksaan tahun menonaktifkan pengambilan di tahun lain. Hapus workflow penutupan setelah verifikasi akhir.
