@@ -1,0 +1,30 @@
+{
+  "alpha": 0.05,
+  "baseline": "baseline_pips",
+  "block_months": 3,
+  "dataset": "v1.0.0",
+  "draws": 10000,
+  "engine_sha256": "024d63e11fc80f03df024bc66204dbb4f2befa2fd2baeda89b2804e7724d251d",
+  "fixed_cost_pips": 2,
+  "holdout_accessed": false,
+  "inputs": {
+    "Q001_USDJPY_M1_2020-2024_JST_v1.0.0.parquet": "e53c28bc2d1dee6ec654fad531021191714a252e646c5e78cdb125832e63d63a",
+    "config.toml": "b53d7248a677d100b21c20b2ac0cf1dbc86a8fcacb4b30ee50bb0121cc50e797",
+    "japan-2020-2024.txt": "5b32af3f507176d23aa4021c527ec1952dde455bcd538e6b93040c5ad5d15b34",
+    "windows.csv": "a134bbad07e5e2ebbe895fa5cc4505a4e6d1fe719c87cc5c319e5bd24f23b06c"
+  },
+  "months": 60,
+  "numpy": "2.3.5",
+  "phase3b_checksums_sha256": "15d96ce504f815a8861fb6ae225e6dd9064c8b792c2015ec664a8eb99fad0869",
+  "primary": [
+    "A23",
+    "B15"
+  ],
+  "protocol_sha256": "8056bee1cacd63583b8609ab15b44ac453d24c32567dc9eccaf3abb2a4fe8215",
+  "python": "3.12.16",
+  "resampling_sha256": "189277573d58eea7e271a64370d775434580fd0016046cacaef3f166d444d480",
+  "rng": "PCG64",
+  "scope": "2020-2024 JST",
+  "seed": 20261216,
+  "trades_sha256": "dff769e083dee45aada433e59eaba0f63ab2a163dd21b87f63bcee9086c4e711"
+}

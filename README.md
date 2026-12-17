@@ -53,3 +53,7 @@ Gunakan [snapshot in-sample v1.0.0](reports/Q001/v1.0.0/README.md) untuk penelit
 ## Q001 · Phase 3B
 
 [Mesin backtest dan laporan baseline](reports/Q001/phase-3b/README.md) memakai snapshot v1.0.0. Jalankan `python backtest_q001.py incoming/v1 incoming/phase3b` dari root repo. Tes otomatis dijalankan sebelum pembacaan data.
+
+## Q001 · Phase 4
+
+[Validasi statistik 2020–2024](reports/Q001/phase-4/README.md) mencakup bootstrap blok, koreksi Holm, permutasi dalam strata, transaksi ekstrem dan stabilitas antarperiode. Holdout tetap tertutup.

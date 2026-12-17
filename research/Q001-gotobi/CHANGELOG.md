@@ -17,3 +17,7 @@ Acuan 7ad6e51e4beaaddf93e76ac79131b9810ae47825. Kode menjalankan 24 variasi pada
 ## 2026-12-16 · Hasil baseline 2020–2024
 
 Kode bbd5959a98d9999b9610c5c634458cbeacd03b63 dijalankan setelah 43 tes lulus. [Hasil deskriptif](../../reports/Q001/phase-3b/README.md) untuk seluruh 24 variasi 2020–2024 kini telah dihitung. Tidak ada perubahan parameter. Pengembangan berikutnya berdasarkan hasil ini bersifat eksploratif. Holdout 2025–2026 belum dibuka.
+
+## 2026-12-17 · Phase 4, in-sample
+
+Acuan 8d976fa9dbc8afb54e8d5f7544a8e30db99f4459. [Validasi statistik](../../reports/Q001/phase-4/README.md) menggunakan hasil baseline tetap seluruh variasi 2020–2024. Parameter lama dipertahankan. NumPy PCG64 dan interpolasi linear dipilih untuk reproduksi. Empat uji primer mengikuti protokol v1.0. A03, sisa variasi, pengeluaran transaksi ekstrem dan pengeluaran tahun merupakan analisis eksploratif. Kedua strategi primer belum memenuhi kedua syarat. Holdout 2025–2026 belum dibuka. Inferensi ini tidak menggantikan pengujian sampel penuh setelah pembukaan sesuai protokol.
