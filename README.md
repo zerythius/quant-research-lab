@@ -57,3 +57,7 @@ Gunakan [snapshot in-sample v1.0.0](reports/Q001/v1.0.0/README.md) untuk penelit
 ## Q001 · Phase 4
 
 [Validasi statistik 2020–2024](reports/Q001/phase-4/README.md) mencakup bootstrap blok, koreksi Holm, permutasi dalam strata, transaksi ekstrem dan stabilitas antarperiode. Holdout tetap tertutup.
+
+## Q001 · Phase 4B
+
+[Stres waktu dan biaya eksekusi](reports/Q001/phase-4b/README.md) bersifat eksploratif dan terbatas pada data 2020–2024. Seluruh aturan baseline dipertahankan.

@@ -21,3 +21,7 @@ Kode bbd5959a98d9999b9610c5c634458cbeacd03b63 dijalankan setelah 43 tes lulus. [
 ## 2026-12-17 · Phase 4, in-sample
 
 Acuan 8d976fa9dbc8afb54e8d5f7544a8e30db99f4459. [Validasi statistik](../../reports/Q001/phase-4/README.md) menggunakan hasil baseline tetap seluruh variasi 2020–2024. Parameter lama dipertahankan. NumPy PCG64 dan interpolasi linear dipilih untuk reproduksi. Empat uji primer mengikuti protokol v1.0. A03, sisa variasi, pengeluaran transaksi ekstrem dan pengeluaran tahun merupakan analisis eksploratif. Kedua strategi primer belum memenuhi kedua syarat. Holdout 2025–2026 belum dibuka. Inferensi ini tidak menggantikan pengujian sampel penuh setelah pembukaan sesuai protokol.
+
+## 2026-12-17 · Phase 4B, eksploratif
+
+Acuan 4c7a4e2af1346e9f3986c747e95ed1c150f7bce5. [Stres eksekusi](../../reports/Q001/phase-4b/README.md) dilakukan setelah baseline dan inferensi 2020–2024 terlihat. Pemeriksaan tambahan menggunakan offset ±1, ±2, ±5, ±10 menit pada entry, exit dan keduanya serta biaya tambahan 0 hingga 8 pip dengan langkah 0,5 pip dan titik impas eksak. Kalender, protokol, strategi dan aturan biaya baseline tidak berubah. Tidak ada optimasi atau penggantian keputusan Phase 4. Holdout 2025–2026 tetap tertutup.
