@@ -1,0 +1,29 @@
+{
+  "analysis": "exploratory",
+  "close_jst": "17:00",
+  "daily_closes": 1301,
+  "dataset": "v1.0.0",
+  "duckdb": "1.4.4",
+  "engine_sha256": "e134b11a987cff490f125b5fa723587785bc1eff2a486762e70a47950a40154d",
+  "holdout_accessed": false,
+  "log_returns": 20,
+  "phase3b_guard_sha256": "4df0f1c1d7a33498690471f5d9b31fc331c3630094e40208e81880cd5d8c502c",
+  "pins": {
+    "Q001_USDJPY_M1_2020-2024_JST_v1.0.0.parquet": "e53c28bc2d1dee6ec654fad531021191714a252e646c5e78cdb125832e63d63a",
+    "config.toml": "b53d7248a677d100b21c20b2ac0cf1dbc86a8fcacb4b30ee50bb0121cc50e797",
+    "japan-2020-2024.txt": "5b32af3f507176d23aa4021c527ec1952dde455bcd538e6b93040c5ad5d15b34",
+    "windows.csv": "a134bbad07e5e2ebbe895fa5cc4505a4e6d1fe719c87cc5c319e5bd24f23b06c"
+  },
+  "prior_min": 60,
+  "python": "3.12.16",
+  "rolling_calendar_months": 12,
+  "schedule_sha256": "e8dbb672ed30907dad34f4d108699138964bd04f9b2825fcc68d8928458663aa",
+  "scope": "2020-2024 JST",
+  "strategies": [
+    "A23",
+    "B15",
+    "A03"
+  ],
+  "threshold_history": 252,
+  "trades_sha256": "dff769e083dee45aada433e59eaba0f63ab2a163dd21b87f63bcee9086c4e711"
+}

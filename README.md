@@ -61,3 +61,7 @@ Gunakan [snapshot in-sample v1.0.0](reports/Q001/v1.0.0/README.md) untuk penelit
 ## Q001 · Phase 4B
 
 [Stres waktu dan biaya eksekusi](reports/Q001/phase-4b/README.md) bersifat eksploratif dan terbatas pada data 2020–2024. Seluruh aturan baseline dipertahankan.
+
+## Q001 · Phase 4C
+
+[Rezim volatilitas, kalender dan stabilitas 2020–2024](reports/Q001/phase-4c/README.md) menggunakan data sebelum entry untuk klasifikasi volatilitas. Seluruh hasil bersifat eksploratif.

@@ -25,3 +25,7 @@ Acuan 8d976fa9dbc8afb54e8d5f7544a8e30db99f4459. [Validasi statistik](../../repor
 ## 2026-12-17 · Phase 4B, eksploratif
 
 Acuan 4c7a4e2af1346e9f3986c747e95ed1c150f7bce5. [Stres eksekusi](../../reports/Q001/phase-4b/README.md) dilakukan setelah baseline dan inferensi 2020–2024 terlihat. Pemeriksaan tambahan menggunakan offset ±1, ±2, ±5, ±10 menit pada entry, exit dan keduanya serta biaya tambahan 0 hingga 8 pip dengan langkah 0,5 pip dan titik impas eksak. Kalender, protokol, strategi dan aturan biaya baseline tidak berubah. Tidak ada optimasi atau penggantian keputusan Phase 4. Holdout 2025–2026 tetap tertutup.
+
+## 2026-12-17 · Phase 4C, eksploratif
+
+Acuan ab7e4bdcb5b236dc0127399ba9b3fc30fe7adf2e. [Rezim, kalender dan stabilitas](../../reports/Q001/phase-4c/README.md) dihitung sesudah hasil 2020–2024 diketahui. Digunakan volatilitas 20 return sebelum entry, ambang tertil historis 60–252 observasi dan jendela 12 bulan. Tidak ada optimasi, perubahan aturan baseline atau pembukaan holdout. Hasil eksploratif tidak menggantikan keputusan Phase 4.
