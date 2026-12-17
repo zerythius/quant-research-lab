@@ -1,0 +1,95 @@
+study = "Q001"
+registration = "1.1.0"
+date_jakarta = 2026-12-17
+original_protocol = "1.0"
+original_protocol_sha256 = "8056bee1cacd63583b8609ab15b44ac453d24c32567dc9eccaf3abb2a4fe8215"
+original_config_sha256 = "b53d7248a677d100b21c20b2ac0cf1dbc86a8fcacb4b30ee50bb0121cc50e797"
+dataset = "v1.0.0"
+parquet_sha256 = "e53c28bc2d1dee6ec654fad531021191714a252e646c5e78cdb125832e63d63a"
+parent_phase_4c = "d192c4df1791a08e5bf27dde055d6cb722bbccb5"
+timezone = "Asia/Tokyo"
+holdout = "LOCKED"
+phase5_authorized = false
+in_sample_end = 2024-12-31
+oos_start = 2025-01-01
+oos_end = 2026-12-31
+interim_looks = 0
+final_looks_after_separate_approval = 1
+filters = []
+position_usd = 1
+pip_jpy = 0.01
+event_days = [5,10,15,20,25,30]
+calendar = "kobe_2021"
+fill_missing = false
+endpoints = "M1_exact_open_BID_ASK"
+
+[A23]
+role = "primary"
+direction = "long"
+entry_day = -1
+entry = 23:00:00
+exit = 09:55:00
+
+[B15]
+role = "primary"
+direction = "short"
+entry_day = 0
+entry = 09:55:00
+exit = 15:00:00
+
+[A03]
+role = "descriptive"
+direction = "long"
+entry_day = 0
+entry = 03:00:00
+exit = 09:55:00
+
+[primary]
+model = "quoted_pips"
+extra_round_trip_pips = 0
+comparator = "bid_move_pips_minus_2"
+family = ["A23.delta", "A23.gotobi", "B15.delta", "B15.gotobi"]
+alternative = "greater_than_zero"
+adjustment = "holm"
+alpha = 0.05
+confidence = 0.95
+interval = "marginal_percentile_linear_two_sided"
+lower_bound_must_exceed = 0.0
+resampling = "synchronous_circular_month_blocks"
+months = 24
+block_months = 3
+replications = 10000
+rng = "PCG64"
+seed = 20261216
+placebo = "year_month_iso_weekday_diagnostic"
+
+[secondary]
+family = ["A23.friday_regular_minus_shifted"]
+alternative = "greater_than_zero"
+model = "quoted_pips"
+gate = "both_primary_strategies_PASS"
+adjustment = "holm"
+alpha = 0.05
+min_per_arm = 10
+lower_bound_must_exceed = 0.0
+
+[quality]
+min_gotobi = 100
+min_control = 200
+min_group_coverage_scheduled_open = 0.95
+max_unknown = 0
+max_duplicate = 0
+min_months_per_group = 24
+incomplete = "INCONCLUSIVE"
+
+[robustness]
+slippage_round_trip_pips = [0.0,0.5,1.0,2.0,3.0]
+required_extra_pips = 1.0
+required_delay_pairs_minutes = [[0,0],[1,0],[0,1],[1,1],[5,5]]
+min_retention_each_arm = 0.95
+required_gotobi_gt = 0.0
+required_delta_gt = 0.0
+required_gotobi_pf_gt = 1.0
+influence = ["remove_best_gotobi","remove_worst_control","remove_both"]
+tie_break = "earliest_effective_date"
+influence_extra_pips = 0.0

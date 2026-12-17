@@ -29,3 +29,7 @@ Acuan 4c7a4e2af1346e9f3986c747e95ed1c150f7bce5. [Stres eksekusi](../../reports/Q
 ## 2026-12-17 · Phase 4C, eksploratif
 
 Acuan ab7e4bdcb5b236dc0127399ba9b3fc30fe7adf2e. [Rezim, kalender dan stabilitas](../../reports/Q001/phase-4c/README.md) dihitung sesudah hasil 2020–2024 diketahui. Digunakan volatilitas 20 return sebelum entry, ambang tertil historis 60–252 observasi dan jendela 12 bulan. Tidak ada optimasi, perubahan aturan baseline atau pembukaan holdout. Hasil eksploratif tidak menggantikan keputusan Phase 4.
+
+## 2026-12-17 · Phase 4D · Pra-registrasi internal v1.1.0
+
+Acuan d192c4df1791a08e5bf27dde055d6cb722bbccb5. Sebelum membuka harga atau performa holdout, [adendum v1.1.0](phase-4d/PREREGISTRATION.md) menetapkan satu evaluasi 2025–2026 dengan Bid/Ask sebagai model utama dan fixed 2 pip sebagai pembanding sesuai permintaan. Replikasi v1.0, aturan A23/B15/A03 dan hasil 2020–2024 tidak berubah. Sampel penuh tidak dapat mengesahkan ulang modifikasi setelah eksplorasi. Gerbang IK, kualitas, biaya, delay, sensitivitas ekstrem dan S1 Jumat A23 adalah keputusan baru setelah hasil 2020–2024 terlihat. [Audit](phase-4d/AUDIT.md) mengungkapkan risiko seleksi. Phase 5 belum disetujui dan tidak dijalankan. Holdout terkunci.

@@ -65,3 +65,7 @@ Gunakan [snapshot in-sample v1.0.0](reports/Q001/v1.0.0/README.md) untuk penelit
 ## Q001 · Phase 4C
 
 [Rezim volatilitas, kalender dan stabilitas 2020–2024](reports/Q001/phase-4c/README.md) menggunakan data sebelum entry untuk klasifikasi volatilitas. Seluruh hasil bersifat eksploratif.
+
+## Q001 · Phase 4D · LOCKED
+
+[Pra-registrasi internal v1.1.0 dan manifest freeze](research/Q001-gotobi/phase-4d/README.md) mengunci aturan, hipotesis dan kriteria keputusan sebelum pengujian independen. Verifikasi integritas tidak membuka holdout. Phase 5 memerlukan persetujuan eksplisit terpisah.
